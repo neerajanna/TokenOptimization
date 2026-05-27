@@ -1,0 +1,269 @@
+version: "3.9"
+
+# ============================================================
+# TOKEN UTILIZATION PLATFORM — DOCKER COMPOSE
+# ============================================================
+
+networks:
+  token-network:
+    driver: bridge
+
+volumes:
+  mysql-data:
+  redis-data:
+
+services:
+
+  # ──────────────────────────────────────────────────────────
+  # INFRASTRUCTURE
+  # ──────────────────────────────────────────────────────────
+
+  mysql:
+    image: mysql:8.0
+    container_name: token-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: token_platform
+      MYSQL_USER: tokenuser
+      MYSQL_PASSWORD: tokenpass
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./architecture/database-schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+    networks:
+      - token-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "tokenuser", "-ptokenpass"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: token-redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes --maxmemory 512mb --maxmemory-policy allkeys-lru
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    networks:
+      - token-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  # ──────────────────────────────────────────────────────────
+  # BACKEND MICROSERVICES
+  # ──────────────────────────────────────────────────────────
+
+  auth-service:
+    build:
+      context: ./backend/auth-service
+      dockerfile: Dockerfile
+    container_name: token-auth-service
+    restart: unless-stopped
+    ports:
+      - "8081:8081"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/token_platform?useSSL=false&allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_USERNAME: tokenuser
+      SPRING_DATASOURCE_PASSWORD: tokenpass
+      SPRING_REDIS_HOST: redis
+      SPRING_REDIS_PORT: 6379
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-production-use-256bit-secret}
+      JWT_EXPIRATION_MS: 900000
+      JWT_REFRESH_EXPIRATION_MS: 604800000
+      SERVER_PORT: 8081
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - token-network
+
+  token-analyzer-service:
+    build:
+      context: ./backend/token-analyzer-service
+      dockerfile: Dockerfile
+    container_name: token-analyzer-service
+    restart: unless-stopped
+    ports:
+      - "8082:8082"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/token_platform?useSSL=false&allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_USERNAME: tokenuser
+      SPRING_DATASOURCE_PASSWORD: tokenpass
+      SPRING_REDIS_HOST: redis
+      SPRING_REDIS_PORT: 6379
+      SERVER_PORT: 8082
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - token-network
+
+  cost-estimator-service:
+    build:
+      context: ./backend/cost-estimator-service
+      dockerfile: Dockerfile
+    container_name: token-cost-estimator-service
+    restart: unless-stopped
+    ports:
+      - "8083:8083"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/token_platform?useSSL=false&allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_USERNAME: tokenuser
+      SPRING_DATASOURCE_PASSWORD: tokenpass
+      SPRING_REDIS_HOST: redis
+      SPRING_REDIS_PORT: 6379
+      TOKEN_ANALYZER_URL: http://token-analyzer-service:8082
+      SERVER_PORT: 8083
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - token-network
+
+  prompt-refinement-service:
+    build:
+      context: ./backend/prompt-refinement-service
+      dockerfile: Dockerfile
+    container_name: token-prompt-refinement-service
+    restart: unless-stopped
+    ports:
+      - "8084:8084"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/token_platform?useSSL=false&allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_USERNAME: tokenuser
+      SPRING_DATASOURCE_PASSWORD: tokenpass
+      TOKEN_ANALYZER_URL: http://token-analyzer-service:8082
+      HISTORY_SERVICE_URL: http://history-service:8086
+      SERVER_PORT: 8084
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - token-network
+
+  analytics-service:
+    build:
+      context: ./backend/analytics-service
+      dockerfile: Dockerfile
+    container_name: token-analytics-service
+    restart: unless-stopped
+    ports:
+      - "8085:8085"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/token_platform?useSSL=false&allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_USERNAME: tokenuser
+      SPRING_DATASOURCE_PASSWORD: tokenpass
+      SPRING_REDIS_HOST: redis
+      SPRING_REDIS_PORT: 6379
+      SERVER_PORT: 8085
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - token-network
+
+  history-service:
+    build:
+      context: ./backend/history-service
+      dockerfile: Dockerfile
+    container_name: token-history-service
+    restart: unless-stopped
+    ports:
+      - "8086:8086"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/token_platform?useSSL=false&allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_USERNAME: tokenuser
+      SPRING_DATASOURCE_PASSWORD: tokenpass
+      SERVER_PORT: 8086
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - token-network
+
+  team-service:
+    build:
+      context: ./backend/team-service
+      dockerfile: Dockerfile
+    container_name: token-team-service
+    restart: unless-stopped
+    ports:
+      - "8087:8087"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/token_platform?useSSL=false&allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_USERNAME: tokenuser
+      SPRING_DATASOURCE_PASSWORD: tokenpass
+      AUTH_SERVICE_URL: http://auth-service:8081
+      SERVER_PORT: 8087
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - token-network
+
+  api-gateway:
+    build:
+      context: ./backend/api-gateway
+      dockerfile: Dockerfile
+    container_name: token-api-gateway
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      AUTH_SERVICE_URL: http://auth-service:8081
+      TOKEN_ANALYZER_URL: http://token-analyzer-service:8082
+      COST_ESTIMATOR_URL: http://cost-estimator-service:8083
+      PROMPT_REFINEMENT_URL: http://prompt-refinement-service:8084
+      ANALYTICS_URL: http://analytics-service:8085
+      HISTORY_URL: http://history-service:8086
+      TEAM_URL: http://team-service:8087
+      SPRING_REDIS_HOST: redis
+      SPRING_REDIS_PORT: 6379
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-production-use-256bit-secret}
+      SERVER_PORT: 8080
+    depends_on:
+      - auth-service
+      - token-analyzer-service
+      - cost-estimator-service
+      - prompt-refinement-service
+      - analytics-service
+      - history-service
+      - team-service
+      - redis
+    networks:
+      - token-network
+
+  # ──────────────────────────────────────────────────────────
+  # FRONTEND
+  # ──────────────────────────────────────────────────────────
+
+  frontend:
+    build:
+      context: ./frontend/token-ui
+      dockerfile: Dockerfile
+    container_name: token-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    environment:
+      VITE_API_BASE_URL: http://localhost:8080
+    depends_on:
+      - api-gateway
+    networks:
+      - token-network

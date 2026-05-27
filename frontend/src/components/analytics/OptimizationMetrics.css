@@ -1,0 +1,52 @@
+/* src/components/analytics/OptimizationMetrics.css */
+.opt-metrics { display: flex; flex-direction: column; gap: 20px; }
+
+/* Circular gauge */
+.opt-gauge-wrap {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.opt-gauge {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  flex-shrink: 0;
+}
+.opt-gauge svg { transform: rotate(-90deg); }
+.opt-gauge-bg   { fill: none; stroke: rgba(255,255,255,0.07); }
+.opt-gauge-fill { fill: none; stroke-linecap: round; transition: stroke-dashoffset .8s cubic-bezier(.4,0,.2,1); }
+.opt-gauge-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  pointer-events: none;
+}
+.opt-gauge-pct  { font-size: 22px; font-weight: 800; letter-spacing: -.03em; color: var(--accent-light); line-height: 1; }
+.opt-gauge-sub  { font-size: 10px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+
+.opt-gauge-stats { display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.opt-gs-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 8px 12px;
+  background: rgba(255,255,255,0.03);
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+}
+.opt-gs-label { font-size: 12px; color: var(--text-secondary); }
+.opt-gs-value { font-size: 15px; font-weight: 700; color: var(--text-primary); }
+
+/* Model distribution */
+.opt-model-dist { display: flex; flex-direction: column; gap: 8px; }
+.opt-model-row  { display: flex; flex-direction: column; gap: 4px; }
+.opt-model-meta { display: flex; justify-content: space-between; align-items: center; }
+.opt-model-name { font-size: 12px; color: var(--text-secondary); }
+.opt-model-count{ font-size: 12px; font-weight: 600; color: var(--text-primary); }
+.opt-model-bar  { height: 5px; border-radius: 99px; background: rgba(255,255,255,0.06); overflow: hidden; }
+.opt-model-fill { height: 100%; border-radius: 99px; transition: width .6s cubic-bezier(.4,0,.2,1); }

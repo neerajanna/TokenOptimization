@@ -1,0 +1,280 @@
+// ─── Token usage (14 days) ────────────────────────────────────────────────────
+export const tokenUsageData = [
+  { date: 'May 14', input: 42000, output: 21000, cost: 0.84 },
+  { date: 'May 15', input: 61000, output: 30500, cost: 1.22 },
+  { date: 'May 16', input: 37000, output: 18500, cost: 0.74 },
+  { date: 'May 17', input: 70000, output: 35000, cost: 1.40 },
+  { date: 'May 18', input: 55000, output: 27500, cost: 1.10 },
+  { date: 'May 19', input: 47000, output: 23500, cost: 0.94 },
+  { date: 'May 20', input: 88000, output: 44000, cost: 1.76 },
+  { date: 'May 21', input: 74000, output: 37000, cost: 1.48 },
+  { date: 'May 22', input: 91000, output: 45500, cost: 1.82 },
+  { date: 'May 23', input: 66000, output: 33000, cost: 1.32 },
+  { date: 'May 24', input: 82000, output: 41000, cost: 1.64 },
+  { date: 'May 25', input: 69000, output: 34500, cost: 1.38 },
+  { date: 'May 26', input: 95000, output: 47500, cost: 1.90 },
+  { date: 'May 27', input: 57000, output: 28500, cost: 1.14 },
+];
+
+// ─── Daily savings (for cost chart) ──────────────────────────────────────────
+export const savingsData = [
+  { date: 'May 14', saved: 0.18, spent: 0.84 },
+  { date: 'May 15', saved: 0.27, spent: 1.22 },
+  { date: 'May 16', saved: 0.16, spent: 0.74 },
+  { date: 'May 17', saved: 0.31, spent: 1.40 },
+  { date: 'May 18', saved: 0.24, spent: 1.10 },
+  { date: 'May 19', saved: 0.21, spent: 0.94 },
+  { date: 'May 20', saved: 0.38, spent: 1.76 },
+  { date: 'May 21', saved: 0.33, spent: 1.48 },
+  { date: 'May 22', saved: 0.41, spent: 1.82 },
+  { date: 'May 23', saved: 0.29, spent: 1.32 },
+  { date: 'May 24', saved: 0.36, spent: 1.64 },
+  { date: 'May 25', saved: 0.30, spent: 1.38 },
+  { date: 'May 26', saved: 0.43, spent: 1.90 },
+  { date: 'May 27', saved: 0.25, spent: 1.14 },
+];
+
+// ─── Dashboard stats ──────────────────────────────────────────────────────────
+export const dashboardStats = {
+  totalTokensThisMonth: 1_847_400,
+  totalTokensChange: +14.2,        // %
+  costSavedThisMonth: 23.48,       // USD
+  costSavedChange: +22.7,          // %
+  promptsOptimized: 342,
+  promptsOptimizedChange: +8.3,    // %
+  avgSavingsPercent: 38.5,
+  avgSavingsChange: +4.1,          // %
+};
+
+// ─── Model pricing (per 1M tokens, USD) ──────────────────────────────────────
+export const modelPricing = [
+  {
+    id: 'gpt-4o',
+    name: 'GPT-4o',
+    provider: 'OpenAI',
+    providerColor: '#10a37f',
+    inputPricePer1M: 5.00,
+    outputPricePer1M: 15.00,
+    contextWindow: 128000,
+    tag: 'Popular',
+    tagType: 'accent',
+  },
+  {
+    id: 'gpt-4o-mini',
+    name: 'GPT-4o mini',
+    provider: 'OpenAI',
+    providerColor: '#10a37f',
+    inputPricePer1M: 0.15,
+    outputPricePer1M: 0.60,
+    contextWindow: 128000,
+    tag: 'Cheapest',
+    tagType: 'success',
+  },
+  {
+    id: 'gpt-4-turbo',
+    name: 'GPT-4 Turbo',
+    provider: 'OpenAI',
+    providerColor: '#10a37f',
+    inputPricePer1M: 10.00,
+    outputPricePer1M: 30.00,
+    contextWindow: 128000,
+    tag: null,
+    tagType: null,
+  },
+  {
+    id: 'claude-3-5-sonnet',
+    name: 'Claude 3.5 Sonnet',
+    provider: 'Anthropic',
+    providerColor: '#d97757',
+    inputPricePer1M: 3.00,
+    outputPricePer1M: 15.00,
+    contextWindow: 200000,
+    tag: 'Largest Context',
+    tagType: 'cyan',
+  },
+  {
+    id: 'claude-3-haiku',
+    name: 'Claude 3 Haiku',
+    provider: 'Anthropic',
+    providerColor: '#d97757',
+    inputPricePer1M: 0.25,
+    outputPricePer1M: 1.25,
+    contextWindow: 200000,
+    tag: 'Fast',
+    tagType: 'info',
+  },
+  {
+    id: 'gemini-1-5-pro',
+    name: 'Gemini 1.5 Pro',
+    provider: 'Google',
+    providerColor: '#4285f4',
+    inputPricePer1M: 3.50,
+    outputPricePer1M: 10.50,
+    contextWindow: 1000000,
+    tag: '1M Context',
+    tagType: 'warning',
+  },
+];
+
+// ─── Recent history ───────────────────────────────────────────────────────────
+export const recentHistory = [
+  {
+    id: 1,
+    promptSnippet: 'Explain in detail with complete detailed explanation the microservices architecture pattern…',
+    model: 'gpt-4o',
+    originalTokens: 142,
+    optimizedTokens: 51,
+    tokensSaved: 91,
+    savingsPercent: 64.1,
+    cost: 0.0031,
+    date: '2026-05-27T09:43:00',
+    status: 'optimized',
+  },
+  {
+    id: 2,
+    promptSnippet: 'Please note that it is important to note that you should provide a summary of all endpoints…',
+    model: 'claude-3-5-sonnet',
+    originalTokens: 98,
+    optimizedTokens: 38,
+    tokensSaved: 60,
+    savingsPercent: 61.2,
+    cost: 0.0019,
+    date: '2026-05-27T08:11:00',
+    status: 'optimized',
+  },
+  {
+    id: 3,
+    promptSnippet: 'Generate a comprehensive and complete list of all REST API best practices…',
+    model: 'gpt-4o-mini',
+    originalTokens: 76,
+    optimizedTokens: 44,
+    tokensSaved: 32,
+    savingsPercent: 42.1,
+    cost: 0.0002,
+    date: '2026-05-26T22:58:00',
+    status: 'optimized',
+  },
+  {
+    id: 4,
+    promptSnippet: 'Due to the fact that the previous answer was incorrect, please provide an explanation of…',
+    model: 'gpt-4o',
+    originalTokens: 115,
+    optimizedTokens: 72,
+    tokensSaved: 43,
+    savingsPercent: 37.4,
+    cost: 0.0028,
+    date: '2026-05-26T18:30:00',
+    status: 'optimized',
+  },
+  {
+    id: 5,
+    promptSnippet: 'Write a completely comprehensive and fully detailed guide about Docker containers…',
+    model: 'claude-3-haiku',
+    originalTokens: 89,
+    optimizedTokens: 61,
+    tokensSaved: 28,
+    savingsPercent: 31.5,
+    cost: 0.0007,
+    date: '2026-05-26T14:05:00',
+    status: 'analyzed',
+  },
+  {
+    id: 6,
+    promptSnippet: 'Firstly, you should check the database connection. Then, verify the service health…',
+    model: 'gemini-1-5-pro',
+    originalTokens: 134,
+    optimizedTokens: 58,
+    tokensSaved: 76,
+    savingsPercent: 56.7,
+    cost: 0.0024,
+    date: '2026-05-25T11:20:00',
+    status: 'optimized',
+  },
+  {
+    id: 7,
+    promptSnippet: 'As previously mentioned, the actual fact is that the end result should completely…',
+    model: 'gpt-4o',
+    originalTokens: 202,
+    optimizedTokens: 87,
+    tokensSaved: 115,
+    savingsPercent: 56.9,
+    cost: 0.0051,
+    date: '2026-05-25T09:44:00',
+    status: 'optimized',
+  },
+];
+
+// ─── Templates ────────────────────────────────────────────────────────────────
+export const templates = [
+  {
+    id: 1,
+    name: 'Code Review Request',
+    description: 'Structured prompt for requesting a thorough code review with specific areas of focus.',
+    category: 'Engineering',
+    tokens: 87,
+    usageCount: 34,
+    lastUsed: '2026-05-26',
+  },
+  {
+    id: 2,
+    name: 'Bug Report Analysis',
+    description: 'Template for analysing a bug report and suggesting root causes with fix suggestions.',
+    category: 'Engineering',
+    tokens: 62,
+    usageCount: 28,
+    lastUsed: '2026-05-27',
+  },
+  {
+    id: 3,
+    name: 'API Documentation Generator',
+    description: 'Generates structured API docs from endpoint descriptions and schema definitions.',
+    category: 'Documentation',
+    tokens: 110,
+    usageCount: 19,
+    lastUsed: '2026-05-24',
+  },
+  {
+    id: 4,
+    name: 'SQL Query Optimizer',
+    description: 'Analyses a slow SQL query and proposes index changes and rewrite suggestions.',
+    category: 'Database',
+    tokens: 74,
+    usageCount: 47,
+    lastUsed: '2026-05-27',
+  },
+  {
+    id: 5,
+    name: 'Architecture Review',
+    description: 'Evaluates a proposed system architecture against scalability and reliability criteria.',
+    category: 'Architecture',
+    tokens: 135,
+    usageCount: 12,
+    lastUsed: '2026-05-22',
+  },
+  {
+    id: 6,
+    name: 'PR Description Writer',
+    description: 'Generates a clear, structured pull-request description from a git diff summary.',
+    category: 'Engineering',
+    tokens: 55,
+    usageCount: 61,
+    lastUsed: '2026-05-27',
+  },
+];
+
+// ─── Analytics — model distribution ──────────────────────────────────────────
+export const modelDistribution = [
+  { name: 'GPT-4o',           value: 38, color: '#7c6af7' },
+  { name: 'Claude 3.5 Sonnet', value: 27, color: '#06b6d4' },
+  { name: 'GPT-4o mini',      value: 19, color: '#10b981' },
+  { name: 'Claude 3 Haiku',   value: 9,  color: '#f59e0b' },
+  { name: 'Gemini 1.5 Pro',   value: 7,  color: '#ef4444' },
+];
+
+// ─── Analytics — weekly token volume ─────────────────────────────────────────
+export const weeklyTokens = [
+  { week: 'Week 1', input: 310000, output: 155000 },
+  { week: 'Week 2', input: 420000, output: 210000 },
+  { week: 'Week 3', input: 390000, output: 195000 },
+  { week: 'Week 4', input: 538000, output: 269000 },
+];

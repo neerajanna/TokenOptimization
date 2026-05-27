@@ -1,0 +1,88 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins: "*"
+            allowedMethods: ["GET","POST","PUT","DELETE","OPTIONS","PATCH"]
+            allowedHeaders: "*"
+            exposedHeaders: ["Authorization"]
+      default-filters:
+        - DedupeResponseHeader=Access-Control-Allow-Origin Access-Control-Allow-Credentials, RETAIN_UNIQUE
+      routes:
+
+        # Auth Service — no JWT filter for auth endpoints
+        - id: auth-service-public
+          uri: ${AUTH_SERVICE_URL:http://localhost:8081}
+          predicates:
+            - Path=/api/auth/**
+          filters:
+            - StripPrefix=0
+
+        # Token Analyzer
+        - id: token-analyzer-service
+          uri: ${TOKEN_ANALYZER_URL:http://localhost:8082}
+          predicates:
+            - Path=/api/tokens/**
+          filters:
+            - StripPrefix=0
+
+        # Cost Estimator
+        - id: cost-estimator-service
+          uri: ${COST_ESTIMATOR_URL:http://localhost:8083}
+          predicates:
+            - Path=/api/costs/**
+          filters:
+            - StripPrefix=0
+
+        # Prompt Refinement
+        - id: prompt-refinement-service
+          uri: ${PROMPT_REFINEMENT_URL:http://localhost:8084}
+          predicates:
+            - Path=/api/prompts/**
+          filters:
+            - StripPrefix=0
+
+        # Analytics
+        - id: analytics-service
+          uri: ${ANALYTICS_URL:http://localhost:8085}
+          predicates:
+            - Path=/api/analytics/**
+          filters:
+            - StripPrefix=0
+
+        # History
+        - id: history-service
+          uri: ${HISTORY_URL:http://localhost:8086}
+          predicates:
+            - Path=/api/history/**
+          filters:
+            - StripPrefix=0
+
+        # Teams
+        - id: team-service
+          uri: ${TEAM_URL:http://localhost:8087}
+          predicates:
+            - Path=/api/teams/**
+          filters:
+            - StripPrefix=0
+
+jwt:
+  secret: ${JWT_SECRET:change-me-in-production-use-256bit-secret}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
+
+logging:
+  level:
+    org.springframework.cloud.gateway: INFO
+    com.tokenplatform.gateway: DEBUG

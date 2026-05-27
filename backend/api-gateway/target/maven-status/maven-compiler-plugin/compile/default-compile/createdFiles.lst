@@ -1,0 +1,3 @@
+com\tokenplatform\gateway\ApiGatewayApplication.class
+com\tokenplatform\gateway\util\JwtUtil.class
+com\tokenplatform\gateway\filter\JwtAuthenticationFilter.class

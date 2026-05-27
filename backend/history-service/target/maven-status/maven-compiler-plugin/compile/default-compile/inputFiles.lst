@@ -1,0 +1,12 @@
+C:\tokenproject\backend\history-service\src\main\java\com\tokenplatform\history\service\HistoryService.java
+C:\tokenproject\backend\history-service\src\main\java\com\tokenplatform\history\entity\VersionTag.java
+C:\tokenproject\backend\history-service\src\main\java\com\tokenplatform\history\dto\HistoryDtos.java
+C:\tokenproject\backend\history-service\src\main\java\com\tokenplatform\history\entity\PromptHistory.java
+C:\tokenproject\backend\history-service\src\main\java\com\tokenplatform\history\exception\VersionNotFoundException.java
+C:\tokenproject\backend\history-service\src\main\java\com\tokenplatform\history\config\WebConfig.java
+C:\tokenproject\backend\history-service\src\main\java\com\tokenplatform\history\entity\PromptVersion.java
+C:\tokenproject\backend\history-service\src\main\java\com\tokenplatform\history\exception\GlobalExceptionHandler.java
+C:\tokenproject\backend\history-service\src\main\java\com\tokenplatform\history\repository\PromptVersionRepository.java
+C:\tokenproject\backend\history-service\src\main\java\com\tokenplatform\history\controller\HistoryController.java
+C:\tokenproject\backend\history-service\src\main\java\com\tokenplatform\history\util\DiffUtil.java
+C:\tokenproject\backend\history-service\src\main\java\com\tokenplatform\history\HistoryApplication.java

@@ -1,0 +1,48 @@
+/* src/components/analytics/DailyTokenChart.css */
+.daily-token-chart { display: flex; flex-direction: column; gap: 16px; }
+
+.dtc-tabs {
+  display: flex;
+  gap: 4px;
+  background: rgba(255,255,255,0.04);
+  border-radius: var(--r-md);
+  padding: 3px;
+  border: 1px solid var(--border);
+  align-self: flex-start;
+}
+.dtc-tab {
+  padding: 5px 14px;
+  border-radius: var(--r-sm);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid transparent;
+  background: none;
+  color: var(--text-secondary);
+  transition: all var(--t);
+}
+.dtc-tab.active {
+  background: var(--accent-dim);
+  color: var(--accent-light);
+  border-color: var(--accent-border);
+}
+
+.dtc-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.dtc-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 14px;
+  background: rgba(255,255,255,0.03);
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+}
+.dtc-stat-label { font-size: 10px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+.dtc-stat-value { font-size: 20px; font-weight: 800; letter-spacing: -.02em; line-height: 1; }
+.dtc-stat-value.accent  { color: var(--accent); }
+.dtc-stat-value.success { color: var(--success); }
+.dtc-stat-value.warning { color: var(--warning); }

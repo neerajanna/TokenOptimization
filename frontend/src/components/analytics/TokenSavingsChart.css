@@ -1,0 +1,22 @@
+/* src/components/analytics/TokenSavingsChart.css */
+.token-savings-chart { display: flex; flex-direction: column; gap: 16px; }
+
+.tsc-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.tsc-kpi {
+  padding: 10px 14px;
+  background: rgba(255,255,255,0.03);
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.tsc-kpi-label { font-size: 10px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+.tsc-kpi-value { font-size: 20px; font-weight: 800; letter-spacing: -.02em; line-height: 1; }
+.tsc-kpi-value.success { color: var(--success); }
+.tsc-kpi-value.accent  { color: var(--accent); }
+.tsc-kpi-value.cyan    { color: var(--cyan); }

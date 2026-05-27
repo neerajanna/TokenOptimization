@@ -1,0 +1,40 @@
+/* src/components/analytics/MonthlyCostChart.css */
+.monthly-cost-chart { display: flex; flex-direction: column; gap: 14px; }
+
+.mcc-legend {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.mcc-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.mcc-legend-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.mcc-summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.mcc-stat {
+  padding: 10px 14px;
+  background: rgba(255,255,255,0.03);
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.mcc-stat-label { font-size: 10px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+.mcc-stat-value { font-size: 20px; font-weight: 800; letter-spacing: -.02em; line-height: 1; }
+.mcc-stat-value.warning { color: var(--warning); }
+.mcc-stat-value.success { color: var(--success); }
